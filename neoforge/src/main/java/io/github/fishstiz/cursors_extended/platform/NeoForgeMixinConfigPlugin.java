@@ -28,14 +28,14 @@ public class NeoForgeMixinConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.startsWith(OWO_PACKAGE)) {
-            if (isModLoaded("owo") && CursorsExtended.CONFIG.isWorkaroundsEnabled()) {
-                CursorsExtended.LOGGER.info("[cursors_extended] Applying compatibility with owo-lib.");
-                return true;
-            }
-            return false;
-        }
-        return false;
+//        if (mixinClassName.startsWith(OWO_PACKAGE)) {
+//            if (isModLoaded("owo") && CursorsExtended.CONFIG.isWorkaroundsEnabled()) {
+//                CursorsExtended.LOGGER.info("[cursors_extended] Applying compatibility with owo-lib.");
+//                return true;
+//            }
+//            return false;
+//        }
+        return true;
     }
 
     @Override

@@ -87,7 +87,7 @@ public class GlobalOptionsPanel extends AbstractContentPanel {
             head.child(
                     FZDropdown.bind("PreviewCursorDropdown", previewCursor.map(value -> FZDropdown.builder(this)
                             .message(CommonComponents.optionNameValue(Component.translatable("cursors_extended.options.preview"), value.text()))
-                            .leftIcon(CursorRenderable.widgetElements(value, 16).marginLeft(4).marginRight(-12))
+                            .leftIcon(CursorRenderable.widgetElements(value, 16))
                             .height(PREVIEW_CURSOR_BUTTON_SIZE)
                             .entryDivider(null)
                             .entries(CursorsExtended.getInstance().getRegistry().getInternalCursors()

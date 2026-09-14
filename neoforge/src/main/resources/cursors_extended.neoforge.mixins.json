@@ -4,10 +4,9 @@
   "package": "io.github.fishstiz.cursors_extended.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "compat.owo.CursorAdapterMixin"
   ],
   "plugin": "io.github.fishstiz.cursors_extended.platform.NeoForgeMixinConfigPlugin",
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   }
 }

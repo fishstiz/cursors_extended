@@ -6,6 +6,11 @@ import java.nio.file.Path;
 
 final class FabricPlatformHelper implements PlatformHelper {
     @Override
+    public String getPlatform() {
+        return "fabric";
+    }
+
+    @Override
     public boolean isDevelopmentEnvironment() {
         return FabricLoader.getInstance().isDevelopmentEnvironment();
     }

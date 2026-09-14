@@ -5,6 +5,8 @@ import java.nio.file.Path;
 public interface PlatformHelper {
     PlatformHelper INSTANCE = ServiceFactory.INSTANCE.createPlatformHelper();
 
+    String getPlatform();
+
     boolean isDevelopmentEnvironment();
 
     Path getConfigDir();
