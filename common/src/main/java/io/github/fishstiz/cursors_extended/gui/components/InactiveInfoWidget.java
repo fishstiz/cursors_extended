@@ -3,11 +3,11 @@ package io.github.fishstiz.cursors_extended.gui.components;
 import io.github.fishstiz.fidgetz.v0.gui.components.FZPopover;
 import io.github.fishstiz.fidgetz.v0.gui.components.WidgetVisitor;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
@@ -31,7 +31,7 @@ public class InactiveInfoWidget extends Button.Plain implements FZPopover {
     }
 
     private void refreshVisibility() {
-        this.active = !this.widget.active && this.widget.visible;
+        this.active = !this.widget.active && this.widget.isVisible();
     }
 
     private void refreshPosition() {
@@ -41,17 +41,17 @@ public class InactiveInfoWidget extends Button.Plain implements FZPopover {
     }
 
     @Override
-    protected void extractContents(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(@NonNull GuiGraphicsExtractor guiGraphics) {
         this.refreshPosition();
         this.refreshVisibility();
 
         if (this.active) {
-            super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+            super.extractContents(guiGraphics);
 
             int iconX = this.getX() + (this.getWidth() - ICON_SIZE) / 2;
             int iconY = this.getY() + (this.getHeight() - ICON_SIZE) / 2;
             guiGraphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     ICON,
                     iconX, iconY,
                     0, 0,

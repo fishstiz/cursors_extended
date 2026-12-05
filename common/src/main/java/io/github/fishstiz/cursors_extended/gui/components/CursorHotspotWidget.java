@@ -61,9 +61,9 @@ public class CursorHotspotWidget extends CursorWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
         this.active = !this.isOverflowing() && (globalMode == (CONFIG.getGlobal().isXHotActive() || CONFIG.getGlobal().isYHotActive()));
-        super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractWidgetRenderState(guiGraphics);
 
         if (this.isHovered() && this.isOverflowing()) {
             Font font = Minecraft.getInstance().font;

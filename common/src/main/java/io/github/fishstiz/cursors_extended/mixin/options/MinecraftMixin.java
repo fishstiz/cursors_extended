@@ -23,8 +23,7 @@ public abstract class MinecraftMixin {
     @Inject(method = "<init>", at = @At(
             value = "INVOKE",
             target = "Lcom/mojang/blaze3d/systems/RenderSystem;initBackendSystem()Lnet/minecraft/util/TimeSource$NanoTimeSource;",
-            shift = At.Shift.AFTER,
-            unsafe = true
+            shift = At.Shift.AFTER
     ))
     private void onInitRenderSystem(GameConfig gameConfig, CallbackInfo ci) {
         CursorsExtended.getInstance().getRegistry().onInitRenderSystem();

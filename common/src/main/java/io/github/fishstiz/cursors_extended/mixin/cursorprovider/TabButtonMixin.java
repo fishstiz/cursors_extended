@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(MenuTabBar.MenuTabButton.class)
 public abstract class TabButtonMixin extends TabButton implements CursorProvider {
-    public TabButtonMixin(TabManager tabManager, Tab tab, int width, int height) {
-        super(tabManager, tab, width, height);
+    public TabButtonMixin(TabManager tabManager, Tab tab, int width, int height, Component label) {
+        super(tabManager, tab, width, height, label);
     }
 
     @WrapWithCondition(method = "extractWidgetRenderState", at = @At(

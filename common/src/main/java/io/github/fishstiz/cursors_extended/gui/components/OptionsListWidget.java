@@ -220,10 +220,13 @@ public class OptionsListWidget extends FZAbstractListWidget<OptionsListWidget.En
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
             for (AbstractWidget child : children) {
-                child.extractRenderState(graphics, mouseX, mouseY, a);
+                child.extractRenderState(graphics);
             }
+
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
 
             boolean hovered = isHovered() && graphics.containsPointInScissor(mouseX, mouseY);
             tooltip.refreshTooltipForNextRenderPass(graphics, mouseX, mouseY, hovered, isFocused(), getRectangle());

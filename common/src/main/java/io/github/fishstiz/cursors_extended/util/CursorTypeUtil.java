@@ -57,7 +57,7 @@ public class CursorTypeUtil {
 
     public static boolean isHovered(GuiEventListener guiEventListener, double mouseX, double mouseY) {
         if (guiEventListener instanceof AbstractWidget widget) {
-            return widget.visible &&
+            return widget.isVisible() &&
                    widget.isHovered() &&
                    mouseX >= widget.getX() &&
                    mouseY >= widget.getY() &&

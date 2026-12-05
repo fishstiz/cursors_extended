@@ -52,14 +52,17 @@ public class CursorPreviewWidget extends CursorWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
         Cursor cursor = this.getCursor();
+
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         if (cursor.hasTexture()) {
             this.renderBackground(guiGraphics);
             if (cursor.isTextureEnabled()) {
                 this.renderPreviewText(guiGraphics);
-                this.renderTestButton(guiGraphics, mouseX, mouseY, partialTick);
+                this.renderTestButton(guiGraphics);
                 this.renderRuler(guiGraphics, mouseX, mouseY);
             }
         }
@@ -81,12 +84,12 @@ public class CursorPreviewWidget extends CursorWidget {
         GuiGraphicsUtils.scrollingText(guiGraphics, this.font, PREVIEW_TEXT, startX, startY, endX, endY, PREVIEW_TEXT_COLOR, false);
     }
 
-    protected void renderTestButton(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void renderTestButton(@NonNull GuiGraphicsExtractor guiGraphics) {
         if (this.button != null) {
             int buttonX = this.getX() + (this.getWidth() / 2 - this.button.getWidth() / 2);
             int buttonY = this.getY() + (this.getHeight() / 2 - this.button.getHeight() / 2);
             this.button.setPosition(buttonX, buttonY);
-            this.button.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.button.extractRenderState(guiGraphics);
         }
     }
 

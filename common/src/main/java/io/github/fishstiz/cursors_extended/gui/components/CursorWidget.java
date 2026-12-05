@@ -4,10 +4,10 @@ import io.github.fishstiz.cursors_extended.cursor.Cursor;
 import io.github.fishstiz.cursors_extended.cursor.CursorProvider;
 import io.github.fishstiz.cursors_extended.resource.texture.CursorTexture;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
@@ -70,13 +70,13 @@ public abstract class CursorWidget extends AbstractWidget implements CursorProvi
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
         if (this.cursor.hasTexture()) {
             this.renderBackground(guiGraphics);
             this.renderCursor(guiGraphics, this.cursor);
 
             if (this.isRenderRuler()) {
-                this.renderRuler(guiGraphics, mouseX, mouseY);
+                this.renderRuler(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
             }
         }
         this.renderBorder(guiGraphics);
@@ -154,7 +154,7 @@ public abstract class CursorWidget extends AbstractWidget implements CursorProvi
         int uvHeight = Math.round(textureSize * vRatio);
 
         guiGraphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 checkerboard,
                 x, y,
                 0, 0,

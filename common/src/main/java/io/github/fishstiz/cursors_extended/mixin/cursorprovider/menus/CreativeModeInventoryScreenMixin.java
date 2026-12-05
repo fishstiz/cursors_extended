@@ -3,6 +3,7 @@ package io.github.fishstiz.cursors_extended.mixin.cursorprovider.menus;
 import com.mojang.blaze3d.platform.cursor.CursorType;
 import io.github.fishstiz.cursors_extended.cursor.CursorTypesExt;
 import io.github.fishstiz.cursors_extended.util.CursorTypeUtil;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
@@ -23,9 +24,11 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
 
     @Override
     public CursorType cursors_extended$cursorType(double mouseX, double mouseY) {
+        SlotWidget slotWidget = getHoveredSlot();
+
         if (CursorTypeUtil.canShift()
-            && this.hoveredSlot != null
-            && this.hoveredSlot == this.destroyItemSlot) {
+            && slotWidget != null
+            && slotWidget.slot() == this.destroyItemSlot) {
             return CursorTypesExt.SHIFT;
         }
         return super.cursors_extended$cursorType(mouseX, mouseY);

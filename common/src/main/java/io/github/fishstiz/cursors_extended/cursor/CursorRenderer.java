@@ -7,8 +7,7 @@ import io.github.fishstiz.cursors_extended.resource.texture.CursorTexture;
 import io.github.fishstiz.cursors_extended.util.SettingsUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiPipeline;
 import org.lwjgl.sdl.SDLMouse;
 
 public sealed interface CursorRenderer {
@@ -97,7 +96,7 @@ public sealed interface CursorRenderer {
 
                     guiGraphics.nextStratum();
                     guiGraphics.blit(
-                            RenderPipelines.GUI_TEXTURED,
+                            GuiPipeline.TEXTURED,
                             this.texture.texturePath(),
                             x,
                             y,

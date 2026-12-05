@@ -1,16 +1,18 @@
 package io.github.fishstiz.cursors_extended.mixin.cursorprovider.menus;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.platform.cursor.CursorType;
-import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import io.github.fishstiz.cursors_extended.cursor.CursorProvider;
 import io.github.fishstiz.cursors_extended.cursor.CursorTypesExt;
-import io.github.fishstiz.cursors_extended.util.CursorTypeUtil;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.Slot;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.injection.At;
 
 import static io.github.fishstiz.cursors_extended.CursorsExtended.CONFIG;
 
@@ -21,7 +23,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     protected T menu;
 
     @Shadow
-    protected Slot hoveredSlot;
+    protected abstract @Nullable SlotWidget getHoveredSlot();
 
     protected AbstractContainerScreenMixin(Component title) {
         super(title);
@@ -29,20 +31,21 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 
     @Override
     public CursorType cursors_extended$cursorType(double mouseX, double mouseY) {
-        if (menu.getCarried().isEmpty() &&
-            hoveredSlot != null &&
-            hoveredSlot.hasItem() &&
-            hoveredSlot.isHighlightable()) {
-            if (CursorTypeUtil.canShift()) {
-                return CursorTypesExt.SHIFT;
-            }
-            if (CONFIG.isItemSlotEnabled()) {
-                return CursorTypes.POINTING_HAND;
-            }
-        }
         if (CONFIG.isItemGrabbingEnabled() && !menu.getCarried().isEmpty()) {
             return CursorTypesExt.GRABBING;
         }
         return CursorType.DEFAULT;
+    }
+
+    @ModifyExpressionValue(method = "extractCarriedItem", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z",
+            ordinal = 0
+    ))
+    private boolean requestGrabbingCursor(boolean carriedEmpty, GuiGraphicsExtractor graphics) {
+        if (!carriedEmpty && CONFIG.isLegacyMode() && CONFIG.isItemGrabbingEnabled()) {
+            graphics.requestCursor(CursorTypesExt.GRABBING);
+        }
+        return carriedEmpty;
     }
 }

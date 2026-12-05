@@ -272,8 +272,8 @@ public class CategoryListWidget extends FZAbstractListWidget<CategoryListWidget.
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-            widget.extractRenderState(graphics, mouseX, mouseY, a);
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
+            widget.extractRenderState(graphics);
         }
 
         @Override

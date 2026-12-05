@@ -19,7 +19,7 @@ public abstract class LoadingOverlayMixin {
     private ReloadInstance reload;
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void setLoadingCursor(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        guiGraphics.requestCursor(!reload.isDone() ? CursorTypesExt.BUSY : CursorType.DEFAULT);
+    private void setLoadingCursor(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        graphics.requestCursor(!reload.isDone() ? CursorTypesExt.BUSY : CursorType.DEFAULT);
     }
 }

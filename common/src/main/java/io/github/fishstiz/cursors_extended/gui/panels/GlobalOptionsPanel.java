@@ -25,7 +25,6 @@ import net.minecraft.util.CommonColors;
 
 import java.util.Set;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 import static io.github.fishstiz.cursors_extended.CursorsExtended.CONFIG;
 
@@ -276,13 +275,13 @@ public class GlobalOptionsPanel extends AbstractContentPanel {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
 
         if (this.scaling && previewCursor.value() != null) {
             graphics.requestCursor(CursorTypeUtil.arrowIfDefault(previewCursor.value().cursorType()));
         } else if (this.hotspotWidget != null) {
-            CursorType cursorType = this.hotspotWidget.cursors_extended$cursorType(mouseX, mouseY);
+            CursorType cursorType = this.hotspotWidget.cursors_extended$cursorType(graphics.mouseX(), graphics.mouseY());
             if (cursorType != CursorType.DEFAULT) {
                 graphics.requestCursor(cursorType);
             }

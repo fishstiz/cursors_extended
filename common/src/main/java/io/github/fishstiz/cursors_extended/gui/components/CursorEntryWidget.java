@@ -47,7 +47,7 @@ public class CursorEntryWidget extends FZButtonBase {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         int left = getX() + DEFAULT_SPACING;
         int right = getRight() - DEFAULT_SPACING;
         int top = getY();
@@ -56,7 +56,7 @@ public class CursorEntryWidget extends FZButtonBase {
 
         int iconTop = (top + height / 2 - ICON_SIZE / 2);
 
-        icon.extractRenderState(graphics, left, iconTop, ICON_SIZE, ICON_SIZE, mouseX, mouseY, partialTick);
+        icon.extractRenderState(graphics, left, iconTop, ICON_SIZE, ICON_SIZE);
 
         left += ICON_SIZE + DEFAULT_SPACING / 2;
 

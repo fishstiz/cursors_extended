@@ -6,7 +6,7 @@ import io.github.fishstiz.fidgetz.v0.gui.components.WidgetElements;
 import io.github.fishstiz.fidgetz.v0.gui.components.WidgetRenderables;
 import io.github.fishstiz.fidgetz.v0.gui.renderables.RenderableRectangle;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 public record CursorRenderable(Cursor cursor) implements RenderableRectangle {
     private static final int CURSOR_SIZE_STEP = 8;
@@ -31,7 +31,7 @@ public record CursorRenderable(Cursor cursor) implements RenderableRectangle {
             int drawHeight = Math.round(spriteHeight * scale);
 
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     texture.texturePath(),
                     x, y,
                     0, texture.spriteVOffset(),

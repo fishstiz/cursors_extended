@@ -24,12 +24,13 @@ public abstract class GuiMixin {
             boolean shouldRenderLevel,
             boolean resourcesLoaded,
             CallbackInfo ci,
-            @Local(ordinal = 0) GuiGraphicsExtractor guiGraphics,
-            @Local(ordinal = 0) int mouseX,
-            @Local(ordinal = 1) int mouseY
+            @Local(name = "graphics") GuiGraphicsExtractor graphics
     ) {
         CursorDisplay display = CursorsExtended.getInstance().getDisplay();
-        display.renderDebugger(guiGraphics, minecraft, mouseX, mouseY);
-        display.renderCursor(minecraft.getWindow(), guiGraphics, mouseX, mouseY);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        
+        display.renderDebugger(graphics, minecraft, mouseX, mouseY);
+        display.renderCursor(minecraft.getWindow(), graphics, mouseX, mouseY);
     }
 }

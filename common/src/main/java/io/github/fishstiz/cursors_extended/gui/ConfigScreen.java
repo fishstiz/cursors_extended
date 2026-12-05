@@ -247,7 +247,7 @@ public class ConfigScreen extends FZScreen {
                     Component footerTitle = getTitle().copy().withStyle(ChatFormatting.GRAY);
                     Component restartRequired = Component.translatable("options.restartRequired").withColor(CommonColors.SOFT_RED);
 
-                    collector.renderableOnly((graphics, _, _, _) -> GuiGraphicsUtils.scrollingText(
+                    collector.renderableOnly(graphics -> GuiGraphicsUtils.scrollingText(
                             graphics,
                             getFont(),
                             CONFIG.isRestartRequiredToApply() ? restartRequired : footerTitle,
