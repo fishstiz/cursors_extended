@@ -1,17 +1,6 @@
-Stable release of **v4.2.0**:
-
-- Migrated to SDL3
-- Animated Cursors are now animated natively via SDL3. Can be reverted from the configuration screen.
-- Updated the Cursor Settings screen (navigable from **Options**>**Controls**>**Mouse Settings**>**Cursor Settings**
-  `without mod menu like always)
-- Fixed non-vanilla Blaze3D `CursorType`s not being selected in `Window` if it doesn't have a corresponding Cursors Extended texture.
-
----
-
-Changes since v4.2.0-alpha.3:
-
-- Port to 26.3-rc-1
-- Fixed hotspot sliders not updating the cursor's hotspots.
-- Enabled compatibility workarounds for SDL.
-- Updated English (US) translations for workaround options.
-- Added restart message in config screen if changes require restart. 
+- Added Global option to disable the automatic reset when the selected resources' cursor settings change
+  ([#18](https://github.com/fishstiz/cursors_extended/issues/18))
+- Fixed cursor settings incorrectly auto-resetting again during the same session when they had already been
+  auto-reset ([#18](https://github.com/fishstiz/cursors_extended/issues/18))
+- Fixed virtual rendered cursor rendering below certain hud elements like Axiom hud screens
+  ([#19](https://github.com/fishstiz/cursors_extended/issues/19))
