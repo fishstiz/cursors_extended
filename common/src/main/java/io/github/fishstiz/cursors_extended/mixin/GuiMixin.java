@@ -12,16 +12,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Gui.class)
+@Mixin(value = Gui.class, priority = Integer.MAX_VALUE)
 public abstract class GuiMixin {
     @Shadow
     @Final
     private Minecraft minecraft;
 
-    @Inject(method = "extractRenderState", at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;applyCursor(Lcom/mojang/blaze3d/platform/Window;)V"
-    ))
+    @Inject(method = "extractRenderState", at = @At("RETURN"))
     private void renderCursor(
             DeltaTracker deltaTracker,
             boolean shouldRenderLevel,
