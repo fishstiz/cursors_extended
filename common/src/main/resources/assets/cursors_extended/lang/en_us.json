@@ -43,7 +43,8 @@
   "cursors_extended.options.global.title": "Global Cursor Settings",
   "cursors_extended.options.global.tooltip": "Overrides the %1$s setting on all cursors. Does not update the cursor's %1$s setting.",
   "cursors_extended.options.global.inactive.tooltip": "%1$s overridden by global cursor settings.",
-
+  "cursors_extended.options.global.reset_on_resource_change": "Reset when resources change",
+  "cursors_extended.options.global.reset_on_resource_change.info": "Resets settings when cursor resources change.\n\nThis ensures that the cursor is always visible and has accurate hotspots even when the texture's scale and/or orientation change.",
   "cursors_extended.options.global.animation": "Cursor Animations",
   "cursors_extended.options.global.animation.tooltip": "Simply updates the animated setting on all animated cursors.",
   "cursors_extended.options.global.deferred_loading.fail": "Failed to load cursor '%1$s'",

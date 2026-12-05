@@ -21,6 +21,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 
 import java.util.Set;
 import java.util.function.Consumer;
@@ -40,6 +41,8 @@ public class GlobalOptionsPanel extends AbstractContentPanel {
     private static final Component YHOT_INFO = createGlobalInfo(YHOT_TEXT);
     private static final Component ANIMATIONS_TEXT = Component.translatable("cursors_extended.options.global.animation");
     private static final Component ANIMATIONS_INFO = Component.translatable("cursors_extended.options.global.animation.tooltip");
+    private static final Component RESET_ON_CHANGE_TEXT = Component.translatable("cursors_extended.options.global.reset_on_resource_change");
+    private static final Component RESET_ON_CHANGE_INFO = Component.translatable("cursors_extended.options.global.reset_on_resource_change.info");
     private static final Component RESET_TEXT = Component.translatable("cursors_extended.options.resource_pack.reset");
     private static final Component RESET_INFO = Component.translatable("cursors_extended.options.resource_pack.reset.tooltip");
     private final FZMutableRef<GlobalState> state = new FZMutableRef<>(new GlobalState());
@@ -75,6 +78,7 @@ public class GlobalOptionsPanel extends AbstractContentPanel {
         builder.accept(XHOT_TEXT);
         builder.accept(YHOT_TEXT);
         builder.accept(ANIMATIONS_TEXT);
+        builder.accept(RESET_ON_CHANGE_TEXT);
         builder.accept(RESET_TEXT);
     }
 
@@ -101,7 +105,7 @@ public class GlobalOptionsPanel extends AbstractContentPanel {
                                             .active(value != cursor)
                                             .onPress(() -> changePreviewCursorHandler.accept(cursor))
                                             .build()))
-                                    .collect(Collectors.toUnmodifiableList()))
+                                    .toList())
                             .active(CONFIG.hasResourcePack())
                             .toProps())),
                     head.flexChildHorizontalSettings()
@@ -207,12 +211,24 @@ public class GlobalOptionsPanel extends AbstractContentPanel {
 
             hotspotGuide.subscribe("HotspotGuideSettings", CONFIG::setShowHotspotGuide);
 
+            list.addEntry(FZIcon.builder(Renderables.fill(CommonColors.DARK_GRAY)).height(1).build());
+
+            boolean hasAnimation = hasAnimationAny();
             list.rowBuilder()
                     .label(ANIMATIONS_TEXT)
                     .tooltip(ANIMATIONS_INFO)
                     .toggleBuilder()
                     .state(this::toggleCursorAnimations, GlobalOptionsPanel::isAnimatedAny)
-                    .active(hasAnimationAny())
+                    .active(hasAnimation)
+                    .defaultValue(hasAnimation)
+                    .build();
+
+            list.rowBuilder()
+                    .label(RESET_ON_CHANGE_TEXT)
+                    .tooltip(RESET_ON_CHANGE_INFO)
+                    .toggleBuilder()
+                    .state(CONFIG::setResetOnResourceChange, CONFIG::shouldResetOnResourceChange)
+                    .defaultValue(Config.defaults().shouldResetOnResourceChange())
                     .build();
 
             list.rowBuilder()

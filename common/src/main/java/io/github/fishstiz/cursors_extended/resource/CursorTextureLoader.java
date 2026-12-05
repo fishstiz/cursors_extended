@@ -92,21 +92,27 @@ public class CursorTextureLoader implements PreparableReloadListener {
     private void prepare(ResourceManager manager) {
         preparedMetadata.clear();
 
-        boolean dirty = prepareMetadataHash(manager, registry.getInternalCursors()).map(hash -> {
-            boolean changed = !Objects.equals(CONFIG.getHash(), hash);
-            if (changed) {
-                LOGGER.info("[cursors_extended] Resource pack hash has changed, updating config...");
-                CONFIG.setHash(hash);
-                CONFIG.getGlobal().setActiveAll(false);
-                CONFIG.markSettingsStale();
+        String metadataHash = prepareMetadataHash(manager, registry.getInternalCursors()).orElse(null);
+        boolean stale = false;
+        boolean dirty;
+
+        if (metadataHash != null) {
+            dirty = !Objects.equals(CONFIG.getHash(), metadataHash);
+            if (dirty) {
+                CONFIG.setHash(metadataHash);
+                if (CONFIG.shouldResetOnResourceChange()) {
+                    LOGGER.info("[cursors_extended] Resource pack hash has changed, updating config...");
+                    CONFIG.getGlobal().setActiveAll(false);
+                    stale = true;
+                } else {
+                    LOGGER.info("[cursors_extended] Resource pack hash has changed.");
+                }
             }
-            return changed;
-        }).orElseGet(() -> {
-            boolean changed = CONFIG.getHash() != null && !CONFIG.getHash().isEmpty();
+        } else {
+            dirty = CONFIG.getHash() != null && !CONFIG.getHash().isEmpty();
             LOGGER.info("[cursors_extended] No resource pack detected.");
             CONFIG.setHash("");
-            return changed;
-        });
+        }
 
         for (Cursor cursor : registry.getCursors()) {
             if (cursor.isCustom()) continue;
@@ -122,7 +128,7 @@ public class CursorTextureLoader implements PreparableReloadListener {
                         .orElse(new CursorMetadata());
             });
 
-            if (CONFIG.isStale(cursor)) {
+            if (!cursor.isCustom() && (stale || !CONFIG.hasSettings(cursor))) {
                 CONFIG.getOrCreateSettings(cursor).mergeSelective(metadata.cursor());
                 dirty = true;
             }

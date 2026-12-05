@@ -24,16 +24,16 @@ public class Config {
     private boolean nativeAnimatedCursors = true;
     private boolean legacyMode = true;
     private boolean showHotspotGuide = true;
+    private boolean resetOnResourceChange = true;
     private boolean remapStandardCursors = true;
     private boolean workarounds = true;
     private final GlobalSettings global = new GlobalSettings();
     private final Object2ObjectOpenHashMap<String, CursorSettings> cursors = new Object2ObjectOpenHashMap<>();
     private transient Map<String, CursorSettings> unknownCursors;
-    private transient boolean stale = false;
     private transient boolean workaroundsApplicable = true;
     private transient Config initialValues;
 
-    Config() {
+    public Config() {
     }
 
     public static Config defaults() {
@@ -53,12 +53,8 @@ public class Config {
         return cursors.computeIfAbsent(cursor.name(), k -> new CursorSettings());
     }
 
-    public boolean isStale(Cursor cursor) {
-        return !cursor.isCustom() && (stale || !cursors.containsKey(cursor.name()));
-    }
-
-    public void markSettingsStale() {
-        this.stale = true;
+    public boolean hasSettings(Cursor cursor) {
+        return cursors.containsKey(cursor.name());
     }
 
     public @Nullable String getHash() {
@@ -184,6 +180,14 @@ public class Config {
 
     public void setShowHotspotGuide(boolean showHotspotGuide) {
         this.showHotspotGuide = showHotspotGuide;
+    }
+
+    public boolean shouldResetOnResourceChange() {
+        return resetOnResourceChange;
+    }
+
+    public void setResetOnResourceChange(boolean resetOnResourceChange) {
+        this.resetOnResourceChange = resetOnResourceChange;
     }
 
     public boolean isRemapStandardCursors() {
