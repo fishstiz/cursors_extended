@@ -23,7 +23,7 @@ dependencies {
     include libs.fidgetz.fabric
 
     compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
-//    localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+    localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 loom {

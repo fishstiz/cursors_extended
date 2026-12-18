@@ -5,11 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "io.github.fishstiz.cursors_extended.platform.FabricMixinConfigPlugin",
   "injectors": {
-    "defaultRequire": 1
-  },
-  "client": [
-    "compat.modmenu.ModListEntryMixin",
-    "compat.modmenu.ModsScreenDescriptionEntryMixin",
-    "compat.modmenu.ParentEntryMixin"
-  ]
+    "defaultRequire": 0
+  }
 }
